@@ -1,3 +1,4 @@
+
 const otpGenerate = () => {
     return Math.floor(100000 + Math.random() * 900000).toString();
 }
@@ -12,7 +13,8 @@ let formattedDate = new Date().toLocaleString("en-US", {
   month: "long",
   day: "2-digit",
 });
-const smsResponse = await fetch(`http://10.42.0.28:8082/api/send`, {
+//const smsResponse = await fetch(`http://10.42.0.28:8082/api/send`, {
+const smsResponse = await fetch(`http://192.168.1.154:8082/api/send`, {
   method: "POST",
   headers: {
     "Content-Type": "application/json",
