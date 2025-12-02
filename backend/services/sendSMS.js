@@ -1,7 +1,8 @@
+import otpGenerate from "../utils/otpGenerater.js";
 
-const otpGenerate = () => {
-    return Math.floor(100000 + Math.random() * 900000).toString();
-}
+// const otpGenerate = () => {
+//     return Math.floor(100000 + Math.random() * 900000).toString();
+// }
 
 let formattedDate = new Date().toLocaleString("en-US", {
   hour12: true,
