@@ -1,4 +1,4 @@
-import otpGenerate from "../utils/otpGenerater";
+import otpGenerate from "../utils/otpGenerater.js";
 
 //send otp to phone number
 const sendOtpToPhoneNumber = async (phoneNumber) => {
