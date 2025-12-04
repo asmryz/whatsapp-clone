@@ -1,7 +1,7 @@
 import otpGenerate from "../utils/otpGenerater.js";
 
 //send otp to phone number
-const sendOtpToPhoneNumber = async (phoneNumber) => {
+const sendOtpToPhoneNumber = async (phoneNumber, otp) => {
   try {
     console.log("sending otp to this number", phoneNumber);
     if (!phoneNumber) {
@@ -14,7 +14,7 @@ const sendOtpToPhoneNumber = async (phoneNumber) => {
     //     channel: "sms",
     //   });
 
-    let otp = otpGenerate();
+    // let otp = otpGenerate();
 
     let formattedDate = new Date().toLocaleString("en-US", {
       hour12: true,

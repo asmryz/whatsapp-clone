@@ -21,7 +21,7 @@ const sendOtp = async (req, res) => {
             user.OtpExpiry = expiry;
             await user.save();
             await sendOtpToEmail(email, otp);
-            return response(res, 200, "Otp send to your email", { email });
+            return response(res, 200, "Otp send to your email", { otp, email });
         }
         if (!phoneNumber || !phoneSuffix) {
             return response(res, 400, "Phone number and phone suffix are required");
@@ -32,9 +32,11 @@ const sendOtp = async (req, res) => {
         if (!user) {
             user = new db.User({ phoneNumber, phoneSuffix });
         }
-        await sendOtpToPhoneNumber(fullPhoneNumber);
+        user.Otp = otp;
+        user.OtpExpiry = expiry;
         await user.save();
-        return response(res, 200, "Otp send successfully", user);
+        await sendOtpToPhoneNumber(fullPhoneNumber, otp);
+        return response(res, 200, "Otp send successfully", {otp, user});
     } catch (error) {
         console.error(error);
         return response(res, 500, "Internal server error");
@@ -73,6 +75,13 @@ const verifyOtp = async (req, res) => {
                 return response(res, 404, "User not found");
             }
             const now = new Date();
+            // console.log('Phone Verification Debug:');
+            // console.log('Stored OTP:', user.Otp, 'Type:', typeof user.Otp);
+            // console.log('Provided OTP:', otp, 'Type:', typeof otp);
+            // console.log('OTPs match:', String(user.Otp) === String(otp));
+            // console.log('OTP Expiry:', user.OtpExpiry);
+            // console.log('Current Time:', now);
+            // console.log('Is Expired:', now > new Date(user.OtpExpiry));
             if (
                 !user.Otp ||
                 String(user.Otp) !== String(otp) ||
