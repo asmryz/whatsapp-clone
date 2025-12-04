@@ -1,7 +1,9 @@
-import otpGenerate from "../utils/otpGenerater";
-import response from "../utils/responseHandler";
-import { db } from "../models";
-import generateToken from "../utils/generateToken";
+import otpGenerate from "../utils/otpGenerater.js";
+import response from "../utils/responseHandler.js";
+import { db } from "../models/index.js";
+import generateToken from "../utils/generateToken.js";
+import sendOtpToEmail from "../services/emailService.js";
+import sendOtpToPhoneNumber from "../services/smsService.js";
 
 //Step - 1 Send Otp
 const sendOtp = async (req, res) => {
@@ -88,7 +90,7 @@ const verifyOtp = async (req, res) => {
             httpOnly: true,
             maxAge: 1000 * 60 * 60 * 24 * 365
         });
-        return response(res, 200, "User verified successfully", user);
+        return response(res, 200, "OTP verified successfully", {token, user});
     } catch (error) {
         console.error(error);
         return response(res, 500, "Internal server error");
