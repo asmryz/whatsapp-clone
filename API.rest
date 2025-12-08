@@ -2,7 +2,7 @@ POST http://localhost:8001/api/auth/send-otp HTTP/1.1
 Content-Type: application/json
 
 {
-  "email": "asimmrayyan@gmail.com"
+  "email": "asim.riaz@gmail.com"
 }
 
 ###
@@ -10,8 +10,8 @@ POST http://localhost:8001/api/auth/verify-otp HTTP/1.1
 Content-Type: application/json
 
 {
-    "email": "asimmrayyan@gmail.com",
-    "otp": "640563"
+    "email": "asim.riaz@gmail.com",
+    "otp": "473973"
 }
 
 ###
@@ -19,7 +19,7 @@ POST http://localhost:8001/api/auth/send-otp HTTP/1.1
 Content-Type: application/json
 
 {
-  "phoneNumber": "3361259120",
+  "phoneNumber": "3129296968",
   "phoneSuffix": "+92"
 }
 
@@ -28,8 +28,8 @@ POST http://localhost:8001/api/auth/verify-otp HTTP/1.1
 Content-Type: application/json
 
 {
-  "phoneNumber": "3361259120",
+  "phoneNumber": "3129296968",
   "phoneSuffix": "+92", 
-  "otp": "340227"
+  "otp": "824174"
 }
 

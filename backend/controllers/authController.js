@@ -36,7 +36,7 @@ const sendOtp = async (req, res) => {
         user.OtpExpiry = expiry;
         await user.save();
         await sendOtpToPhoneNumber(fullPhoneNumber, otp);
-        return response(res, 200, "Otp send successfully", {otp, user});
+        return response(res, 200, "Otp send successfully", { otp, user });
     } catch (error) {
         console.error(error);
         return response(res, 500, "Internal server error");
@@ -99,13 +99,65 @@ const verifyOtp = async (req, res) => {
             httpOnly: true,
             maxAge: 1000 * 60 * 60 * 24 * 365
         });
-        return response(res, 200, "OTP verified successfully", {token, user});
+        return response(res, 200, "OTP verified successfully", { token, user });
     } catch (error) {
         console.error(error);
         return response(res, 500, "Internal server error");
     }
 };
 
-export default { sendOtp, verifyOtp };
+const updateProfile = async (req, res) => {
+    const { username, agreed, about } = req.body;
+    const userId = req.user.userId;
+    try {
+        const user = await db.User.findById(userId);
+        const file = req.file;
+        if (file) {
+            const uploadResult = await uploadFileToCloudinary(file);
+            console.log(uploadResult)
+            user.profilePicture = uploadResult?.secure_url;
+        } else if (req.body.profilePicture) {
+            user.profilePicture = req.body.profilePicture;
+        }
+        if (username) user.username = username;
+        if (agreed) user.agreed = agreed;
+        if (about) user.about = about;
+        await user.save();
+        return response(res, 200, 'user profile updated successfully', user)
+    } catch (error) {
+        console.error(error);
+        return response(res, 500, "Internal server error");
+    }
+}
+
+const checkAuthenticated = async (req, res) => {
+    try {
+        const userId = req.user.userId;
+        if (!userId) {
+            return response(res, 404, 'unauthorization! please login before acccess our app')
+        }
+        const user = await User.findById(userId);
+        if (!user) {
+            return response(res, 404, 'User not found');
+        }
+        return response(res, 200, 'user retrived and allow to use whatsapp', user);
+    } catch (error) {
+        console.error(error);
+        return response(res, 500, "Internal server error");
+    }
+}
+
+
+const logout = (req, res) => {
+    try {
+        cookie("auth_token", "", { expires: new Date(0) });
+        return response(res, 200, 'user logout successfully')
+    } catch (error) {
+        console.error(error);
+        return response(res, 500, "Internal server error");
+    }
+}
+
+export default { sendOtp, verifyOtp, updateProfile, logout, checkAuthenticated };
 
 // Mock functions for sending OTP

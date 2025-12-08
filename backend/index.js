@@ -7,7 +7,7 @@ import debug from 'debug';
 import './models/index.js';
 
 import authRoutes from './routes/authRoutes.js';
-import authController from './controllers/authController.js';
+
 
 const log = debug('app:server');
 const errorLog = debug('app:error');
@@ -29,15 +29,17 @@ app.get('/', (req, res) => {
     res.send('Hello, World!');
 });
 
-app.post('/api/auth/send-otp', (req, res, next) => {
-    console.log('send-otp route hit!', req.body);
-    authController.sendOtp(req, res, next);
-});
+app.use('/api/auth', authRoutes);
 
-app.post('/api/auth/verify-otp', (req, res, next) => {
-    console.log('verify-otp route hit!', req.body);
-    authController.verifyOtp(req, res, next);
-});
+// app.post('/api/auth/send-otp', (req, res, next) => {
+//     console.log('send-otp route hit!', req.body);
+//     authController.sendOtp(req, res, next);
+// });
+
+// app.post('/api/auth/verify-otp', (req, res, next) => {
+//     console.log('verify-otp route hit!', req.body);
+//     authController.verifyOtp(req, res, next);
+// });
 
 console.log('Auth routes registered at /api/auth');
 

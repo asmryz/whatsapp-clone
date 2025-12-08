@@ -1,8 +1,0 @@
-POST http://10.42.0.28:8082/api/send 
-Content-Type: application/json 
-Authorization: a56b0369-0bdc-4774-b9df-5f554a0fef68
-
-{ 
-    "to": "+923219296968", 
-    "message": "Your OTP code is 997766" 
-}
